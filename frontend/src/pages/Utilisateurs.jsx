@@ -5,8 +5,8 @@ import ListePage, { BadgeActif } from '../components/ListePage';
 import { Modal, ModalConfirmation } from '../components/Modal';
 
 const SOURCE_ROLES = '/api/roles';
-const SOURCE_SERVICES = '/api/services?actif=true&par_page=100';
-const SOURCE_SITES = '/api/sites?actif=true&par_page=100';
+const SOURCE_SERVICES = '/api/services?actif=true&par_page=300';
+const SOURCE_SITES = '/api/sites?actif=true&par_page=300';
 
 const CHAMPS_BASE = [
   { nom: 'nom', libelle: 'Nom', requis: true },
@@ -16,7 +16,7 @@ const CHAMPS_BASE = [
   { nom: 'telephone', libelle: 'Téléphone', type: 'tel' },
   { nom: 'role_id', libelle: 'Rôle', type: 'select', source: SOURCE_ROLES, requis: true },
   { nom: 'service_id', libelle: 'Service', type: 'select', source: SOURCE_SERVICES },
-  { nom: 'site_id', libelle: 'Site', type: 'select', source: SOURCE_SITES },
+  { nom: 'site_id', libelle: 'Ville', type: 'select', source: SOURCE_SITES },
 ];
 
 function ModalReinitialisationMdp({ utilisateur, onFermer }) {

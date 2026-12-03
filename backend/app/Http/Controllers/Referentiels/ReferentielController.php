@@ -35,6 +35,9 @@ abstract class ReferentielController extends Controller
 
     protected string $triDefaut = 'id';
 
+    /** Nombre maximal de lignes par page. */
+    protected int $parPageMax = 100;
+
     /** Relations chargées dans les listes et fiches. */
     protected array $relations = [];
 
@@ -51,7 +54,7 @@ abstract class ReferentielController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        $parPage = min(100, max(5, (int) $request->query('par_page', 15)));
+        $parPage = min($this->parPageMax, max(5, (int) $request->query('par_page', 15)));
 
         $tri = in_array($request->query('tri'), $this->tris, true)
             ? $request->query('tri') : $this->triDefaut;

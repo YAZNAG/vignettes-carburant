@@ -1,9 +1,9 @@
 import ListePage, { BadgeActif } from '../components/ListePage';
 
-const SOURCE_MARQUES = '/api/marques?actif=true&par_page=100';
-const SOURCE_SERVICES = '/api/services?actif=true&par_page=100';
-const SOURCE_SITES = '/api/sites?actif=true&par_page=100';
-const SOURCE_BENEFICIAIRES = '/api/beneficiaires?actif=true&par_page=100';
+const SOURCE_MARQUES = '/api/marques?actif=true&par_page=300';
+const SOURCE_SERVICES = '/api/services?actif=true&par_page=300';
+const SOURCE_SITES = '/api/sites?actif=true&par_page=300';
+const SOURCE_BENEFICIAIRES = '/api/beneficiaires?actif=true&par_page=300';
 
 const OPTIONS_TYPE_VEHICULE = ['Voiture', 'Utilitaire', 'Camion', '4x4', 'Autre'].map((v) => ({
   valeur: v,
@@ -22,7 +22,7 @@ const CHAMPS = [
   { nom: 'type_vehicule', libelle: 'Type de véhicule', type: 'select', options: OPTIONS_TYPE_VEHICULE },
   { nom: 'type_carburant', libelle: 'Type de carburant', type: 'select', options: OPTIONS_CARBURANT },
   { nom: 'service_id', libelle: 'Service', type: 'select', source: SOURCE_SERVICES },
-  { nom: 'site_id', libelle: 'Site', type: 'select', source: SOURCE_SITES },
+  { nom: 'site_id', libelle: 'Ville', type: 'select', source: SOURCE_SITES },
   { nom: 'conducteur_id', libelle: 'Conducteur', type: 'select', source: SOURCE_BENEFICIAIRES },
   { nom: 'plafond_mensuel', libelle: 'Plafond mensuel (DH)', type: 'nombre' },
   { nom: 'statut', libelle: 'Statut', type: 'select', options: OPTIONS_STATUT },
@@ -37,7 +37,7 @@ const COLONNES = [
   { cle: 'type_vehicule', libelle: 'Type' },
   { cle: 'type_carburant', libelle: 'Carburant' },
   { cle: 'service', libelle: 'Service', rendu: (l) => l.service?.libelle ?? '—' },
-  { cle: 'site', libelle: 'Site', rendu: (l) => l.site?.libelle ?? '—' },
+  { cle: 'site', libelle: 'Ville', rendu: (l) => l.site?.libelle ?? '—' },
   { cle: 'conducteur', libelle: 'Conducteur', rendu: (l) => l.conducteur?.nom_complet ?? '—' },
   { cle: 'plafond_mensuel', libelle: 'Plafond mensuel', tri: true },
   {
@@ -51,7 +51,7 @@ const COLONNES = [
 const FILTRES = [
   { nom: 'marque_id', libelle: 'Marque', source: SOURCE_MARQUES },
   { nom: 'service_id', libelle: 'Service', source: SOURCE_SERVICES },
-  { nom: 'site_id', libelle: 'Site', source: SOURCE_SITES },
+  { nom: 'site_id', libelle: 'Ville', source: SOURCE_SITES },
   { nom: 'statut', libelle: 'Statut', options: OPTIONS_STATUT },
   { nom: 'type_carburant', libelle: 'Carburant', options: OPTIONS_CARBURANT },
   {

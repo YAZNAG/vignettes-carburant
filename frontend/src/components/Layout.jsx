@@ -24,7 +24,7 @@ const ENTREES_MENU = [
   { chemin: '/fournisseurs', icone: Truck, libelle: 'Fournisseurs', permission: 'fournisseur.consulter' },
   { chemin: '/exercices', icone: CalendarRange, libelle: 'Exercices', permission: 'exercice.consulter' },
   { chemin: '/services', icone: Building2, libelle: 'Services', permission: 'service.consulter' },
-  { chemin: '/sites', icone: MapPin, libelle: 'Sites', permission: 'site.consulter' },
+  { chemin: '/sites', icone: MapPin, libelle: 'Villes', permission: 'site.consulter' },
   { chemin: '/import', icone: FileUp, libelle: 'Import', permission: 'referentiel.importer' },
   { chemin: '/utilisateurs', icone: ShieldCheck, libelle: 'Utilisateurs', permission: 'utilisateur.consulter' },
   { chemin: '/audit', icone: ClipboardList, libelle: "Journal d'audit", permission: 'audit.consulter' },

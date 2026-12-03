@@ -18,9 +18,11 @@ class SiteController extends ReferentielController
 
     protected string $triDefaut = 'libelle';
 
+    protected int $parPageMax = 300;
+
     protected function libelleEntite(): string
     {
-        return 'Site';
+        return 'Ville';
     }
 
     protected function regles(?Model $existant): array
@@ -38,8 +40,7 @@ class SiteController extends ReferentielController
     protected function colonnesExport(): array
     {
         return [
-            'Libellé' => 'libelle',
-            'Ville' => 'ville',
+            'Ville' => 'libelle',
             'Région' => 'region',
             'Actif' => 'actif',
         ];

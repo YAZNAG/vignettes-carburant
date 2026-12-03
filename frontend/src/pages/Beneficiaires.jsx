@@ -1,7 +1,7 @@
 import ListePage, { BadgeActif } from '../components/ListePage';
 
-const SOURCE_SERVICES = '/api/services?actif=true&par_page=100';
-const SOURCE_SITES = '/api/sites?actif=true&par_page=100';
+const SOURCE_SERVICES = '/api/services?actif=true&par_page=300';
+const SOURCE_SITES = '/api/sites?actif=true&par_page=300';
 
 const CHAMPS = [
   { nom: 'matricule', libelle: 'Matricule', requis: true },
@@ -9,7 +9,7 @@ const CHAMPS = [
   { nom: 'prenom', libelle: 'Prénom', requis: true },
   { nom: 'fonction', libelle: 'Fonction' },
   { nom: 'service_id', libelle: 'Service', type: 'select', source: SOURCE_SERVICES },
-  { nom: 'site_id', libelle: 'Site', type: 'select', source: SOURCE_SITES },
+  { nom: 'site_id', libelle: 'Ville', type: 'select', source: SOURCE_SITES },
   { nom: 'telephone', libelle: 'Téléphone', type: 'tel' },
 ];
 
@@ -18,14 +18,14 @@ const COLONNES = [
   { cle: 'nom_complet', libelle: 'Nom complet', tri: 'nom' },
   { cle: 'fonction', libelle: 'Fonction', tri: true },
   { cle: 'service', libelle: 'Service', rendu: (l) => l.service?.libelle ?? '—' },
-  { cle: 'site', libelle: 'Site', rendu: (l) => l.site?.libelle ?? '—' },
+  { cle: 'site', libelle: 'Ville', rendu: (l) => l.site?.libelle ?? '—' },
   { cle: 'telephone', libelle: 'Téléphone' },
   { cle: 'actif', libelle: 'État', rendu: (l) => <BadgeActif actif={l.actif !== false} /> },
 ];
 
 const FILTRES = [
   { nom: 'service_id', libelle: 'Service', source: SOURCE_SERVICES },
-  { nom: 'site_id', libelle: 'Site', source: SOURCE_SITES },
+  { nom: 'site_id', libelle: 'Ville', source: SOURCE_SITES },
   {
     nom: 'actif',
     libelle: 'État',

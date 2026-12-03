@@ -1,10 +1,10 @@
 import ListePage, { BadgeActif } from '../components/ListePage';
 
-const SOURCE_ROLES = '/api/roles-personnel?actif=true&par_page=100';
-const SOURCE_POLES = '/api/poles?actif=true&par_page=100';
-const SOURCE_CLASSIFICATIONS = '/api/classifications-poste?actif=true&par_page=100';
-const SOURCE_SERVICES = '/api/services?actif=true&par_page=100';
-const SOURCE_SITES = '/api/sites?actif=true&par_page=100';
+const SOURCE_ROLES = '/api/roles-personnel?actif=true&par_page=300';
+const SOURCE_POLES = '/api/poles?actif=true&par_page=300';
+const SOURCE_CLASSIFICATIONS = '/api/classifications-poste?actif=true&par_page=300';
+const SOURCE_SERVICES = '/api/services?actif=true&par_page=300';
+const SOURCE_SITES = '/api/sites?actif=true&par_page=300';
 
 const CHAMPS = [
   { type: 'section', libelle: 'Informations personnelles' },
@@ -44,7 +44,7 @@ const CHAMPS = [
     videLibelle: 'Sélectionnez la classification',
   },
   { nom: 'service_id', libelle: 'Service', type: 'select', source: SOURCE_SERVICES },
-  { nom: 'site_id', libelle: 'Site', type: 'select', source: SOURCE_SITES },
+  { nom: 'site_id', libelle: 'Ville', type: 'select', source: SOURCE_SITES },
   { nom: 'date_recrutement', libelle: 'Date de recrutement', type: 'date' },
 ];
 

@@ -320,7 +320,7 @@ export default function MonCompte() {
               <td>{utilisateur?.service?.libelle || '—'}</td>
             </tr>
             <tr>
-              <th>Site</th>
+              <th>Ville</th>
               <td>{utilisateur?.site?.libelle || '—'}</td>
             </tr>
             <tr>
