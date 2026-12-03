@@ -20,6 +20,10 @@ class RolePermissionSeeder extends Seeder
         'exercice' => 'Exercices budgétaires',
         'service' => 'Services',
         'site' => 'Sites',
+        'personnel' => 'Personnel',
+        'role_personnel' => 'Rôles du personnel',
+        'pole' => 'Pôles',
+        'classification_poste' => 'Classifications de poste',
     ];
 
     public function run(): void

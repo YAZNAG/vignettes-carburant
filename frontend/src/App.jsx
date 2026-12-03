@@ -22,6 +22,10 @@ import TypesVignette from './pages/TypesVignette';
 import Utilisateurs from './pages/Utilisateurs';
 import Marques from './pages/Marques';
 import Vehicules from './pages/Vehicules';
+import Personnel from './pages/Personnel';
+import RolesPersonnel from './pages/RolesPersonnel';
+import Poles from './pages/Poles';
+import ClassificationsPoste from './pages/ClassificationsPoste';
 
 function ExigeAuth() {
   const { utilisateur, chargement } = useAuth();
@@ -94,6 +98,38 @@ export default function App() {
             element={
               <ExigePermission code="beneficiaire.consulter">
                 <Beneficiaires />
+              </ExigePermission>
+            }
+          />
+          <Route
+            path="/personnel"
+            element={
+              <ExigePermission code="personnel.consulter">
+                <Personnel />
+              </ExigePermission>
+            }
+          />
+          <Route
+            path="/roles-personnel"
+            element={
+              <ExigePermission code="role_personnel.consulter">
+                <RolesPersonnel />
+              </ExigePermission>
+            }
+          />
+          <Route
+            path="/poles"
+            element={
+              <ExigePermission code="pole.consulter">
+                <Poles />
+              </ExigePermission>
+            }
+          />
+          <Route
+            path="/classifications-poste"
+            element={
+              <ExigePermission code="classification_poste.consulter">
+                <ClassificationsPoste />
               </ExigePermission>
             }
           />

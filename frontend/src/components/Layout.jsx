@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  Building2, CalendarRange, Car, ClipboardList, FileUp, Fuel, LayoutDashboard, LogOut, Menu,
+  BadgeCheck, Building2, Contact, Layers, Network, CalendarRange, Car, ClipboardList, FileUp, Fuel, LayoutDashboard, LogOut, Menu,
   MapPin, Moon, Settings, ShieldCheck, Sun, Tag, Timer, Truck, UserCircle, Users, X, LogIn,
 } from 'lucide-react';
 import { useTheme } from './Ui';
@@ -15,6 +15,10 @@ const ENTREES_MENU = [
   { chemin: '/vehicules', icone: Car, libelle: 'Véhicules', permission: 'vehicule.consulter' },
   { chemin: '/marques', icone: Tag, libelle: 'Marques', permission: 'marque.consulter' },
   { chemin: '/beneficiaires', icone: Users, libelle: 'Bénéficiaires', permission: 'beneficiaire.consulter' },
+  { chemin: '/personnel', icone: Contact, libelle: 'Personnel', permission: 'personnel.consulter' },
+  { chemin: '/roles-personnel', icone: BadgeCheck, libelle: 'Rôles du personnel', permission: 'role_personnel.consulter' },
+  { chemin: '/poles', icone: Network, libelle: 'Pôles', permission: 'pole.consulter' },
+  { chemin: '/classifications-poste', icone: Layers, libelle: 'Classifications de poste', permission: 'classification_poste.consulter' },
   { chemin: '/types-vignette', icone: Fuel, libelle: 'Types de vignette', permission: 'type_vignette.consulter' },
   { chemin: '/motifs-sortie', icone: LogIn, libelle: 'Motifs de sortie', permission: 'motif_sortie.consulter' },
   { chemin: '/fournisseurs', icone: Truck, libelle: 'Fournisseurs', permission: 'fournisseur.consulter' },

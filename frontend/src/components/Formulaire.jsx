@@ -56,7 +56,7 @@ function ChampSelect({ champ, valeur, onChange }) {
 /**
  * Rend une grille de champs de formulaire.
  * champ : { nom, libelle, type, requis, large, aide, options[{valeur,libelle}], source, mapper }
- * types : texte (défaut), nombre, date, email, tel, password, textarea, select, case
+ * types : section (titre de groupe), texte (défaut), nombre, date, email, tel, password, textarea, select, case
  */
 export function FormulaireChamps({ champs, valeurs, setValeurs, erreurs = {} }) {
   const definir = (nom, valeur) => setValeurs((v) => ({ ...v, [nom]: valeur }));
@@ -64,6 +64,13 @@ export function FormulaireChamps({ champs, valeurs, setValeurs, erreurs = {} }) 
   return (
     <div className="grille-formulaire">
       {champs.map((champ) => {
+        if (champ.type === 'section') {
+          return (
+            <h3 key={`section-${champ.libelle}`} className="section-formulaire">
+              {champ.libelle}
+            </h3>
+          );
+        }
         const valeur = valeurs[champ.nom];
         const messagesErreur = erreurs[champ.nom];
         const classeChamp = `champ${champ.large || champ.type === 'textarea' ? ' champ-large' : ''}`;

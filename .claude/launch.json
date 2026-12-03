@@ -10,7 +10,7 @@
     {
       "name": "backend",
       "runtimeExecutable": "php",
-      "runtimeArgs": ["C:\\OPTIZAWORKS\\projet houda\\backend\\artisan", "serve", "--port=8000"],
+      "runtimeArgs": ["C:\\OPTIZAWORKS\\projet houda\\.claude\\worktrees\\serene-neumann-61fd9d\\backend\\artisan", "serve", "--port=8000"],
       "port": 8000
     }
   ]

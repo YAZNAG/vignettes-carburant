@@ -105,6 +105,10 @@ Route::middleware(['auth:sanctum', 'session.limites', 'mdp.force'])->group(funct
         'motifs-sortie' => MotifSortieController::class,
         'fournisseurs' => FournisseurController::class,
         'exercices' => ExerciceController::class,
+        'personnels' => \App\Http\Controllers\Referentiels\PersonnelController::class,
+        'roles-personnel' => \App\Http\Controllers\Referentiels\RolePersonnelController::class,
+        'poles' => \App\Http\Controllers\Referentiels\PoleController::class,
+        'classifications-poste' => \App\Http\Controllers\Referentiels\ClassificationPosteController::class,
     ];
 
     foreach ($referentiels as $uri => $controller) {
