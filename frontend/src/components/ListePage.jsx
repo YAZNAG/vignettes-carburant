@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { LignesSquelette } from './Ui';
 import api, { erreursValidation, messageErreur, telechargerBlob } from '../api';
 import { useAuth } from '../AuthContext';
 import { FormulaireChamps, useOptions } from './Formulaire';
@@ -341,11 +342,7 @@ export default function ListePage({
             </thead>
             <tbody>
               {chargement ? (
-                <tr>
-                  <td className="tableau-vide" colSpan={colonnes.length + 1}>
-                    Chargement…
-                  </td>
-                </tr>
+                <LignesSquelette colonnes={colonnes.length + 1} />
               ) : donnees.length === 0 ? (
                 <tr>
                   <td className="tableau-vide" colSpan={colonnes.length + 1}>

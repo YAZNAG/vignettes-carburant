@@ -1,6 +1,7 @@
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import Layout from './components/Layout';
+import { Chargement } from './components/Ui';
 import Audit from './pages/Audit';
 import Beneficiaires from './pages/Beneficiaires';
 import ChangerMotDePasse from './pages/ChangerMotDePasse';
@@ -27,7 +28,7 @@ function ExigeAuth() {
   const emplacement = useLocation();
 
   if (chargement) {
-    return <div className="chargement">Chargement…</div>;
+    return <Chargement plein />;
   }
   if (!utilisateur) {
     return <Navigate to="/connexion" replace />;

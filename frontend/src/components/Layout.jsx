@@ -1,25 +1,31 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+  Building2, CalendarRange, Car, ClipboardList, FileUp, Fuel, LayoutDashboard, LogOut, Menu,
+  MapPin, Moon, Settings, ShieldCheck, Sun, Tag, Timer, Truck, UserCircle, Users, X, LogIn,
+} from 'lucide-react';
+import { useTheme } from './Ui';
 import api, { surActiviteApi } from '../api';
 import { useAuth } from '../AuthContext';
 import { Modal } from './Modal';
 
 const ENTREES_MENU = [
-  { chemin: '/', libelle: 'Tableau de bord', permission: null },
-  { chemin: '/vehicules', libelle: 'Véhicules', permission: 'vehicule.consulter' },
-  { chemin: '/marques', libelle: 'Marques', permission: 'marque.consulter' },
-  { chemin: '/beneficiaires', libelle: 'Bénéficiaires', permission: 'beneficiaire.consulter' },
-  { chemin: '/types-vignette', libelle: 'Types de vignette', permission: 'type_vignette.consulter' },
-  { chemin: '/motifs-sortie', libelle: 'Motifs de sortie', permission: 'motif_sortie.consulter' },
-  { chemin: '/fournisseurs', libelle: 'Fournisseurs', permission: 'fournisseur.consulter' },
-  { chemin: '/exercices', libelle: 'Exercices', permission: 'exercice.consulter' },
-  { chemin: '/services', libelle: 'Services', permission: 'service.consulter' },
-  { chemin: '/sites', libelle: 'Sites', permission: 'site.consulter' },
-  { chemin: '/import', libelle: 'Import', permission: 'referentiel.importer' },
-  { chemin: '/utilisateurs', libelle: 'Utilisateurs', permission: 'utilisateur.consulter' },
-  { chemin: '/audit', libelle: "Journal d'audit", permission: 'audit.consulter' },
-  { chemin: '/parametres', libelle: 'Paramètres', permission: 'parametre.consulter' },
-  { chemin: '/mon-compte', libelle: 'Mon compte', permission: null },
+  { chemin: '/', icone: LayoutDashboard, libelle: 'Tableau de bord', permission: null },
+  { chemin: '/vehicules', icone: Car, libelle: 'Véhicules', permission: 'vehicule.consulter' },
+  { chemin: '/marques', icone: Tag, libelle: 'Marques', permission: 'marque.consulter' },
+  { chemin: '/beneficiaires', icone: Users, libelle: 'Bénéficiaires', permission: 'beneficiaire.consulter' },
+  { chemin: '/types-vignette', icone: Fuel, libelle: 'Types de vignette', permission: 'type_vignette.consulter' },
+  { chemin: '/motifs-sortie', icone: LogIn, libelle: 'Motifs de sortie', permission: 'motif_sortie.consulter' },
+  { chemin: '/fournisseurs', icone: Truck, libelle: 'Fournisseurs', permission: 'fournisseur.consulter' },
+  { chemin: '/exercices', icone: CalendarRange, libelle: 'Exercices', permission: 'exercice.consulter' },
+  { chemin: '/services', icone: Building2, libelle: 'Services', permission: 'service.consulter' },
+  { chemin: '/sites', icone: MapPin, libelle: 'Sites', permission: 'site.consulter' },
+  { chemin: '/import', icone: FileUp, libelle: 'Import', permission: 'referentiel.importer' },
+  { chemin: '/utilisateurs', icone: ShieldCheck, libelle: 'Utilisateurs', permission: 'utilisateur.consulter' },
+  { chemin: '/audit', icone: ClipboardList, libelle: "Journal d'audit", permission: 'audit.consulter' },
+  { chemin: '/parametres', icone: Settings, libelle: 'Paramètres', permission: 'parametre.consulter' },
+  { chemin: '/mon-compte', icone: UserCircle, libelle: 'Mon compte', permission: null },
 ];
 
 function formaterCompteARebours(secondes) {
@@ -37,6 +43,8 @@ export default function Layout() {
   const echeanceRef = useRef(null);
   const avertissementRejeteRef = useRef(false);
   const emplacement = useLocation();
+  const [theme, basculerTheme] = useTheme();
+  const reduit = useReducedMotion();
 
   const inactiviteMinutes = session?.inactivite_minutes || 30;
 
@@ -101,7 +109,15 @@ export default function Layout() {
   return (
     <div className="disposition">
       <aside className={`menu-lateral${menuOuvert ? ' ouvert' : ''}`}>
-        <div className="menu-titre">Vignettes carburant</div>
+        <div className="menu-titre">
+          <span className="menu-logo" aria-hidden="true">
+            <Fuel size={20} />
+          </span>
+          <span>
+            Vignettes
+            <small>Carburant</small>
+          </span>
+        </div>
         <nav className="menu-nav">
           {entreesVisibles.map((entree) => (
             <NavLink
@@ -110,23 +126,46 @@ export default function Layout() {
               end={entree.chemin === '/'}
               className={({ isActive }) => (isActive ? 'actif' : '')}
             >
-              {entree.libelle}
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <motion.span
+                      layoutId="pastille-menu"
+                      className="pastille-active"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <entree.icone size={18} aria-hidden="true" />
+                  <span>{entree.libelle}</span>
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
+        <div className="menu-pied">© Gestion des vignettes carburant</div>
       </aside>
+      {menuOuvert && <div className="voile-menu" onClick={() => setMenuOuvert(false)} />}
 
       <div className="contenu-principal">
         <header className="bandeau">
           <div className="bandeau-infos">
             <button
               type="button"
-              className="menu-bouton-mobile"
+              className="bouton-icone menu-bouton-mobile"
               onClick={() => setMenuOuvert((o) => !o)}
-              aria-label="Ouvrir le menu"
+              aria-label={menuOuvert ? 'Fermer le menu' : 'Ouvrir le menu'}
+              aria-expanded={menuOuvert}
             >
-              ☰
+              {menuOuvert ? <X size={20} /> : <Menu size={20} />}
             </button>
+            <span className="avatar" aria-hidden="true">
+              {(utilisateur?.nom_complet || '?')
+                .split(' ')
+                .map((m) => m[0])
+                .slice(0, 2)
+                .join('')
+                .toUpperCase()}
+            </span>
             <div>
               <div className="bandeau-utilisateur">{utilisateur?.nom_complet}</div>
               <div className="bandeau-role">{utilisateur?.role?.libelle}</div>
@@ -143,17 +182,35 @@ export default function Layout() {
                 className={`bandeau-session${secondesRestantes <= 120 ? ' session-alerte' : ''}`}
                 title="Temps restant avant expiration de la session"
               >
-                Session : {formaterCompteARebours(secondesRestantes)}
+                <Timer size={14} aria-hidden="true" />
+                {formaterCompteARebours(secondesRestantes)}
               </span>
             )}
+            <button
+              type="button"
+              className="bouton-icone"
+              onClick={basculerTheme}
+              aria-label={theme === 'sombre' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+              title={theme === 'sombre' ? 'Mode clair' : 'Mode sombre'}
+            >
+              {theme === 'sombre' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
             <button type="button" className="btn btn-secondaire btn-petit" onClick={deconnecter}>
+              <LogOut size={15} aria-hidden="true" />
               Déconnexion
             </button>
           </div>
         </header>
 
         <main className="zone-page">
-          <Outlet />
+          <motion.div
+            key={emplacement.pathname}
+            initial={reduit ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
       </div>
 

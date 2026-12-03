@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-Command", "Set-Location 'C:\\OPTIZAWORKS\\projet houda\\.claude\\worktrees\\serene-neumann-61fd9d\\frontend'; npm run dev"],
+      "port": 5173
+    },
+    {
+      "name": "backend",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["C:\\OPTIZAWORKS\\projet houda\\backend\\artisan", "serve", "--port=8000"],
+      "port": 8000
+    }
+  ]
+}

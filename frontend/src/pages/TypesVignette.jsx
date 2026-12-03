@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { LignesSquelette } from '../components/Ui';
 import api, { erreursValidation, messageErreur } from '../api';
 import { useAuth } from '../AuthContext';
 import ListePage, { BadgeActif } from '../components/ListePage';
@@ -139,11 +140,7 @@ function GestionCoupures({ typeVignette, onFermer }) {
             </thead>
             <tbody>
               {chargement ? (
-                <tr>
-                  <td className="tableau-vide" colSpan={3}>
-                    Chargement…
-                  </td>
-                </tr>
+                <LignesSquelette colonnes={3} />
               ) : coupures.length === 0 ? (
                 <tr>
                   <td className="tableau-vide" colSpan={3}>

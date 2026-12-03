@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { LignesSquelette } from '../components/Ui';
 import api, { messageErreur, telechargerBlob } from '../api';
 import { useOptions } from '../components/Formulaire';
 import { Modal } from '../components/Modal';
@@ -207,11 +208,7 @@ export default function Audit() {
             </thead>
             <tbody>
               {chargement ? (
-                <tr>
-                  <td className="tableau-vide" colSpan={6}>
-                    Chargement…
-                  </td>
-                </tr>
+                <LignesSquelette colonnes={6} />
               ) : donnees.length === 0 ? (
                 <tr>
                   <td className="tableau-vide" colSpan={6}>

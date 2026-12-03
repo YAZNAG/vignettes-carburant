@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { LignesSquelette } from '../components/Ui';
 import api, { erreursValidation, messageErreur } from '../api';
 import ListePage, { BadgeActif } from '../components/ListePage';
 import { Modal, ModalConfirmation } from '../components/Modal';
@@ -120,11 +121,7 @@ function ModalConnexions({ utilisateur, onFermer }) {
           </thead>
           <tbody>
             {chargement ? (
-              <tr>
-                <td className="tableau-vide" colSpan={4}>
-                  Chargement…
-                </td>
-              </tr>
+              <LignesSquelette colonnes={4} />
             ) : connexions.length === 0 ? (
               <tr>
                 <td className="tableau-vide" colSpan={4}>

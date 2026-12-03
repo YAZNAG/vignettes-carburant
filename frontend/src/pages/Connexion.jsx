@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api, { erreursValidation, messageErreur } from '../api';
 import { useAuth } from '../AuthContext';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Fuel } from 'lucide-react';
 
 export default function Connexion() {
   const { appliquer } = useAuth();
@@ -14,6 +16,7 @@ export default function Connexion() {
   const [erreur, setErreur] = useState('');
   const [erreurs, setErreurs] = useState({});
   const [enCours, setEnCours] = useState(false);
+  const reduit = useReducedMotion();
 
   const apresConnexion = (donnees) => {
     appliquer(donnees);
@@ -58,7 +61,17 @@ export default function Connexion() {
 
   return (
     <div className="page-publique">
-      <div className="carte-publique">
+      <div className="aurore-3" aria-hidden="true" />
+      <div className="grille-deco" aria-hidden="true" />
+      <motion.div
+        className="carte-publique"
+        initial={reduit ? false : { opacity: 0, y: 30, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="logo-marque" aria-hidden="true">
+          <Fuel size={28} />
+        </div>
         <h1>Vignettes carburant</h1>
         <p className="sous-titre">Connectez-vous à votre espace</p>
 
@@ -120,14 +133,15 @@ export default function Connexion() {
           )}
 
           <button type="submit" className="btn" disabled={enCours}>
-            {enCours ? 'Connexion…' : etape2fa ? 'Valider le code' : 'Se connecter'}
+            {enCours ? <><span className="anneau anneau-petit" aria-hidden="true" /> Connexion…</> : null}
+            {enCours ? null : etape2fa ? 'Valider le code' : 'Se connecter'}
           </button>
         </form>
 
         <div className="liens-publics">
           <Link to="/mot-de-passe-oublie">Mot de passe oublié ?</Link>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
