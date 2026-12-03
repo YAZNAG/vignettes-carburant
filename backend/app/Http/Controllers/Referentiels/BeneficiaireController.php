@@ -17,13 +17,13 @@ class BeneficiaireController extends ReferentielController
 
     protected array $colonnesRecherche = ['matricule', 'nom', 'prenom', 'fonction'];
 
-    protected array $filtres = ['actif', 'service_id', 'site_id'];
+    protected array $filtres = ['actif', 'service_id', 'site_id', 'role_personnel_id'];
 
     protected array $tris = ['id', 'matricule', 'nom', 'created_at'];
 
     protected string $triDefaut = 'nom';
 
-    protected array $relations = ['service:id,libelle', 'site:id,libelle'];
+    protected array $relations = ['service:id,libelle', 'site:id,libelle', 'rolePersonnel:id,libelle'];
 
     protected function libelleEntite(): string
     {
@@ -40,6 +40,7 @@ class BeneficiaireController extends ReferentielController
             'nom' => ['required', 'string', 'max:50'],
             'prenom' => ['required', 'string', 'max:50'],
             'fonction' => ['nullable', 'string', 'max:80'],
+            'role_personnel_id' => ['nullable', 'integer', Rule::exists('roles_personnel', 'id')->where('actif', true)],
             'service_id' => ['nullable', 'integer', Rule::exists('services', 'id')->where('actif', true)],
             'site_id' => ['nullable', 'integer', Rule::exists('sites', 'id')->where('actif', true)],
             'telephone' => ['nullable', 'string', 'max:20'],
@@ -93,9 +94,9 @@ class BeneficiaireController extends ReferentielController
             'Matricule' => 'matricule',
             'Nom' => 'nom',
             'Prénom' => 'prenom',
-            'Fonction' => 'fonction',
+            'Rôle' => 'rolePersonnel.libelle',
             'Service' => 'service.libelle',
-            'Site' => 'site.libelle',
+            'Ville' => 'site.libelle',
             'Téléphone' => 'telephone',
             'Actif' => 'actif',
         ];

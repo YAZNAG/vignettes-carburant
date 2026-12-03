@@ -13,7 +13,7 @@ class Beneficiaire extends Model
     use Referentiel;
 
     protected $fillable = [
-        'matricule', 'nom', 'prenom', 'fonction', 'service_id', 'site_id',
+        'matricule', 'nom', 'prenom', 'fonction', 'role_personnel_id', 'service_id', 'site_id',
         'telephone', 'user_id', 'actif',
     ];
 
@@ -33,6 +33,11 @@ class Beneficiaire extends Model
     public function service(): BelongsTo
     {
         return $this->belongsTo(Service::class);
+    }
+
+    public function rolePersonnel(): BelongsTo
+    {
+        return $this->belongsTo(RolePersonnel::class);
     }
 
     public function site(): BelongsTo
