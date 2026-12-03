@@ -23,7 +23,7 @@ class BeneficiaireController extends ReferentielController
 
     protected string $triDefaut = 'nom';
 
-    protected array $relations = ['service:id,libelle', 'site:id,libelle', 'rolePersonnel:id,libelle'];
+    protected array $relations = ['service:id,libelle', 'site:id,libelle', 'rolePersonnel:id,libelle', 'personnel:id,matricule,nom,prenom'];
 
     protected function libelleEntite(): string
     {
@@ -33,12 +33,16 @@ class BeneficiaireController extends ReferentielController
     protected function regles(?Model $existant): array
     {
         return [
+            'personnel_id' => [
+                'nullable', 'integer', Rule::exists('personnels', 'id'),
+                Rule::unique('beneficiaires', 'personnel_id')->ignore($existant?->id),
+            ],
             'matricule' => [
-                'required', 'string', 'max:20',
+                'required_without:personnel_id', 'nullable', 'string', 'max:20',
                 Rule::unique('beneficiaires', 'matricule')->ignore($existant?->id),
             ],
-            'nom' => ['required', 'string', 'max:50'],
-            'prenom' => ['required', 'string', 'max:50'],
+            'nom' => ['required_without:personnel_id', 'nullable', 'string', 'max:50'],
+            'prenom' => ['required_without:personnel_id', 'nullable', 'string', 'max:50'],
             'fonction' => ['nullable', 'string', 'max:80'],
             'role_personnel_id' => ['nullable', 'integer', Rule::exists('roles_personnel', 'id')->where('actif', true)],
             'service_id' => ['nullable', 'integer', Rule::exists('services', 'id')->where('actif', true)],
@@ -51,6 +55,19 @@ class BeneficiaireController extends ReferentielController
     protected function normaliser(array $donnees): array
     {
         $donnees = parent::normaliser($donnees);
+
+        // Bénéficiaire choisi dans le personnel : on reprend sa fiche.
+        if (! empty($donnees['personnel_id'])) {
+            $p = \App\Models\Personnel::find($donnees['personnel_id']);
+            $donnees['matricule'] = $p->matricule;
+            $donnees['nom'] = $p->nom;
+            $donnees['prenom'] = $p->prenom;
+            foreach (['role_personnel_id', 'service_id', 'site_id', 'telephone'] as $champ) {
+                if (empty($donnees[$champ]) && $p->{$champ}) {
+                    $donnees[$champ] = $p->{$champ};
+                }
+            }
+        }
 
         if (isset($donnees['matricule'])) {
             $donnees['matricule'] = mb_strtoupper(preg_replace('/\s+/u', '', $donnees['matricule']));

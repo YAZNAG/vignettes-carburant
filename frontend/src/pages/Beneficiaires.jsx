@@ -1,13 +1,16 @@
 import ListePage, { BadgeActif } from '../components/ListePage';
 
 const SOURCE_SERVICES = '/api/services?actif=true&par_page=300';
+const SOURCE_PERSONNEL = '/api/personnels?actif=true&par_page=300&tri=nom';
+const optionPersonnel = (p) => ({ valeur: p.id, libelle: `${p.matricule} — ${p.nom} ${p.prenom}` });
 const SOURCE_ROLES = '/api/roles-personnel?actif=true&par_page=300';
 const SOURCE_SITES = '/api/sites?actif=true&par_page=300';
 
 const CHAMPS = [
-  { nom: 'matricule', libelle: 'Matricule', requis: true },
-  { nom: 'nom', libelle: 'Nom', requis: true },
-  { nom: 'prenom', libelle: 'Prénom', requis: true },
+  { nom: 'personnel_id', libelle: 'Personnel', type: 'select', source: SOURCE_PERSONNEL, mapper: optionPersonnel, videLibelle: '— Choisir dans le personnel —', aide: 'Matricule, nom et prénom sont repris de la fiche du personnel.' },
+  { nom: 'matricule', libelle: 'Matricule (hors personnel)' },
+  { nom: 'nom', libelle: 'Nom (hors personnel)' },
+  { nom: 'prenom', libelle: 'Prénom (hors personnel)' },
   { nom: 'role_personnel_id', libelle: 'Rôle', type: 'select', source: SOURCE_ROLES },
   { nom: 'service_id', libelle: 'Service', type: 'select', source: SOURCE_SERVICES },
   { nom: 'site_id', libelle: 'Ville', type: 'select', source: SOURCE_SITES },
@@ -50,6 +53,7 @@ export default function Beneficiaires() {
       similarite
       libelleCreation="Nouveau bénéficiaire"
       preparerFormulaire={(l) => ({
+        personnel_id: l.personnel_id ?? null,
         matricule: l.matricule,
         nom: l.nom,
         prenom: l.prenom,
