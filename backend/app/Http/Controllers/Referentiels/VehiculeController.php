@@ -48,6 +48,9 @@ class VehiculeController extends ReferentielController
             'statut' => ['required', Rule::in(Vehicule::STATUTS)],
             'date_mise_en_service' => ['nullable', 'date'],
             'observation' => ['nullable', 'string', 'max:2000'],
+            'puissance_fiscale' => ['nullable', 'integer', 'min:1', 'max:99'],
+            'annee_acquisition' => ['nullable', 'integer', 'min:1950', 'max:2100'],
+            'cout_acquisition' => ['nullable', 'numeric', 'min:0', 'max:99999999'],
         ];
     }
 

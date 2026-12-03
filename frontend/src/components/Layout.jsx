@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  BadgeCheck, Building2, Contact, Layers, Network, CalendarRange, Car, ClipboardList, FileUp, Fuel, LayoutDashboard, LogOut, Menu,
+  BadgeCheck, Building2, Contact, Layers, Network, CalendarRange, Car, CarFront, ClipboardList, FileUp, Fuel, LayoutDashboard, LogOut, Menu,
   MapPin, Moon, Settings, ShieldCheck, Sun, Tag, Timer, Truck, UserCircle, Users, X, LogIn,
 } from 'lucide-react';
 import { useTheme } from './Ui';
@@ -13,6 +13,7 @@ import { Modal } from './Modal';
 const ENTREES_MENU = [
   { chemin: '/', icone: LayoutDashboard, libelle: 'Tableau de bord', permission: null },
   { chemin: '/vehicules', icone: Car, libelle: 'Véhicules', permission: 'vehicule.consulter' },
+  { chemin: '/situation-parc', icone: CarFront, libelle: 'Situation du parc auto', permission: 'situation_parc.consulter' },
   { chemin: '/marques', icone: Tag, libelle: 'Marques', permission: 'marque.consulter' },
   { chemin: '/beneficiaires', icone: Users, libelle: 'Bénéficiaires', permission: 'beneficiaire.consulter' },
   { chemin: '/personnel', icone: Contact, libelle: 'Personnel', permission: 'personnel.consulter' },

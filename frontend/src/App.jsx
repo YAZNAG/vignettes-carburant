@@ -23,6 +23,7 @@ import Utilisateurs from './pages/Utilisateurs';
 import Marques from './pages/Marques';
 import Vehicules from './pages/Vehicules';
 import Personnel from './pages/Personnel';
+import SituationParc from './pages/SituationParc';
 import RolesPersonnel from './pages/RolesPersonnel';
 import Poles from './pages/Poles';
 import ClassificationsPoste from './pages/ClassificationsPoste';
@@ -98,6 +99,14 @@ export default function App() {
             element={
               <ExigePermission code="beneficiaire.consulter">
                 <Beneficiaires />
+              </ExigePermission>
+            }
+          />
+          <Route
+            path="/situation-parc"
+            element={
+              <ExigePermission code="situation_parc.consulter">
+                <SituationParc />
               </ExigePermission>
             }
           />

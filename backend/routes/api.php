@@ -108,6 +108,7 @@ Route::middleware(['auth:sanctum', 'session.limites', 'mdp.force'])->group(funct
         'personnels' => \App\Http\Controllers\Referentiels\PersonnelController::class,
         'roles-personnel' => \App\Http\Controllers\Referentiels\RolePersonnelController::class,
         'poles' => \App\Http\Controllers\Referentiels\PoleController::class,
+        'situations-parc' => \App\Http\Controllers\Referentiels\SituationParcController::class,
         'classifications-poste' => \App\Http\Controllers\Referentiels\ClassificationPosteController::class,
     ];
 

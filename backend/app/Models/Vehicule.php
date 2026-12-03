@@ -18,6 +18,7 @@ class Vehicule extends Model
         'immatriculation', 'marque_id', 'modele', 'type_vehicule', 'type_carburant',
         'service_id', 'site_id', 'conducteur_id', 'plafond_mensuel', 'statut',
         'date_mise_en_service', 'observation', 'actif',
+        'puissance_fiscale', 'annee_acquisition', 'cout_acquisition',
     ];
 
     protected function casts(): array

@@ -27,6 +27,9 @@ const CHAMPS = [
   { nom: 'plafond_mensuel', libelle: 'Plafond mensuel (DH)', type: 'nombre' },
   { nom: 'statut', libelle: 'Statut', type: 'select', options: OPTIONS_STATUT },
   { nom: 'date_mise_en_service', libelle: 'Date de mise en service', type: 'date' },
+  { nom: 'puissance_fiscale', libelle: 'Puissance fiscale (CV)', type: 'nombre' },
+  { nom: 'annee_acquisition', libelle: "Année d'acquisition", type: 'nombre' },
+  { nom: 'cout_acquisition', libelle: "Coût d'acquisition (DH)", type: 'nombre' },
   { nom: 'observation', libelle: 'Observation', type: 'textarea', large: true },
 ];
 
@@ -88,6 +91,9 @@ export default function Vehicules() {
         statut: l.statut,
         date_mise_en_service: l.date_mise_en_service,
         observation: l.observation,
+        puissance_fiscale: l.puissance_fiscale,
+        annee_acquisition: l.annee_acquisition,
+        cout_acquisition: l.cout_acquisition,
       })}
     />
   );
